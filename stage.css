@@ -32,7 +32,7 @@
 #edition{display:none}
 [data-design=main] .hero{background:#ffd87f url(sunset.webp) center 79%/cover;isolation:isolate;border-radius:0;min-height:clamp(254px,23vw,420px);margin:-1px calc(-1 * var(--pad)) 22px;padding:26px var(--pad) 31px;gap:19px;color:#2b101b;border-bottom:3px solid #351a21}
 [data-design=main] .hero:before{background:linear-gradient(90deg,#fff3bcee,#ffefafbc 21%,#ffeca600 49%);filter:none}
-[data-design=main] .hero:after{top:auto;height:5px;background:repeating-linear-gradient(90deg,#331621 0 28px,#ffa55d 28px 32px,#331621 32px 36px);opacity:1}
+[data-design=main] .hero:after{inset:0;opacity:1;background:linear-gradient(to bottom,transparent 54%,#faf3e612 62%,#faf3e643 73%,#faf3e6ac 86%,#faf3e6ee 96%,var(--bg) 100%);pointer-events:none}
 [data-design=main] #edition{display:flex;align-items:center;gap:12px;font:600 15px Georgia,serif;letter-spacing:.18em;color:#692923}
 #edition i{background:#9f2f22;color:#fff1bb;font:800 13px Manrope,sans-serif;padding:3px 9px;letter-spacing:.1em}
 #edition:after{content:'';width:72px;height:1px;background:currentColor}
@@ -205,4 +205,22 @@
  [data-design=main] .hero h1{font-size:3.9vw}
  [data-design=main] #shelf:not(:empty),.covers{grid-template-columns:repeat(9,minmax(0,1fr));column-gap:1.25vw}
  [data-design=main] .bar{padding-right:var(--pad)}
+}
+[data-design=main] .hero{border:0;margin-bottom:0;padding-bottom:clamp(47px,4.2vw,92px)}
+[data-design=main] .hero:before{background:linear-gradient(90deg,#faf3e6ed,#fff1c6b5 22%,#fff0ba00 47%);filter:none}
+[data-design=main] .hero .actions span{background:none;color:#532530}
+#catalogInfo{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700;letter-spacing:.02em}
+#catalogInfo i{width:4px;height:4px;background:currentColor;transform:rotate(45deg)}
+[data-design=main] #catalogInfo{color:#61271d}
+[data-design=main] .covers{margin-top:9px}
+#browseNow{color:var(--red);padding:0;text-decoration:underline;text-underline-offset:4px}
+#listPage .cacheSet{display:flex;align-items:center;padding:0;min-height:40px;margin-top:8px;font-size:13px;color:var(--sub);font-weight:600;text-align:left}
+#listPage button.cacheSet:hover{color:var(--red);background:none;text-decoration:underline;text-underline-offset:4px}
+#listPage .bio button.primary{margin-bottom:5px}
+@media(max-width:695px){
+ [data-design=main] .hero{padding-bottom:38px;margin-bottom:8px}
+ [data-design=main] .hero:before{background:linear-gradient(125deg,#faf3e6b8,#fff1c655 34%,transparent 54%)}
+ [data-design=main] .hero:after{background:linear-gradient(transparent 64%,#faf3e611 70%,#faf3e65c 82%,#faf3e6dc 96%,var(--bg))}
+ #catalogInfo{font-size:11px;gap:8px}
+ #listPage .cacheSet{margin-top:0;font-size:12px}
 }
