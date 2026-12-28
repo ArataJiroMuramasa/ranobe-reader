@@ -96,7 +96,6 @@ dialog::backdrop{background:#14141668;backdrop-filter:blur(4px)}
 #panel input{width:100%;accent-color:var(--red);height:24px}
 #panel .sample{font:var(--size)/var(--height) var(--body);color:var(--ink)}
 #toast{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;z-index:5;box-shadow:0 4px 18px #0002;overflow-wrap:anywhere}
-body.drag:after{content:"Отпустите книги здесь";position:fixed;inset:10px;display:grid;place-items:center;background:var(--paper);opacity:.94;border:2px dashed var(--red);color:var(--red);font-size:21px;pointer-events:none}
 @media(max-width:850px){
 .bar button span{display:none}.bar{gap:1px;height:66px}.bar button{padding:0 11px}
 nav{gap:19px}nav button{font-size:14px}.find input{width:150px}.actions{align-items:start;flex-direction:column;gap:10px}

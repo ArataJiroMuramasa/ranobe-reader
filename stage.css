@@ -30,7 +30,7 @@
 [data-design=main] #library :is(button,.find label,.cover,#empty,#none,.track,small){border-radius:1px}
 #library .bar button{white-space:nowrap}
 #edition{display:none}
-[data-design=main] .hero{background:#ffd87f url(sunset.webp) center 79%/cover;isolation:isolate;border-radius:0;min-height:clamp(254px,23vw,420px);margin:-1px calc(-1 * var(--pad)) 22px;padding:26px var(--pad) 31px;gap:19px;color:#2b101b;border-bottom:3px solid #351a21}
+[data-design=main] .hero{background:#ffd87f url(sunset-ride.jpg) center 79%/cover;isolation:isolate;border-radius:0;min-height:clamp(254px,23vw,420px);margin:-1px calc(-1 * var(--pad)) 22px;padding:26px var(--pad) 31px;gap:19px;color:#2b101b;border-bottom:3px solid #351a21}
 [data-design=main] .hero:before{background:linear-gradient(90deg,#fff3bcee,#ffefafbc 21%,#ffeca600 49%);filter:none}
 [data-design=main] .hero:after{inset:0;opacity:1;background:linear-gradient(to bottom,transparent 54%,#faf3e612 62%,#faf3e643 73%,#faf3e6ac 86%,#faf3e6ee 96%,var(--bg) 100%);pointer-events:none}
 [data-design=main] #edition{display:flex;align-items:center;gap:12px;font:600 15px Georgia,serif;letter-spacing:.18em;color:#692923}
@@ -50,7 +50,7 @@
 [data-design=main] .more{bottom:32px}
 [data-design=main] .track{height:3px}
 [data-design=main] .track i{background:#d14926}
-[data-design=main] div.cover{background-image:linear-gradient(#25122344,#20091aa1),url(sunset.webp)}
+[data-design=main] div.cover{background-image:linear-gradient(#25122344,#20091aa1),url(sunset-ride.jpg)}
 [data-design=main] #empty{background:transparent;border:1px solid var(--line);padding:42px 10px}
 [data-design=main] .books{display:none}
 [data-design=main] #empty:before{content:'栞';display:inline-block;background:#912d25;padding:6px 10px 13px;color:var(--bg);font:24px Georgia;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);margin-bottom:14px}
@@ -98,7 +98,7 @@
 .secret{padding:14px;background:var(--bg);border:1px solid var(--line);font-size:18px;letter-spacing:.04em;user-select:all;-webkit-user-select:all}
 .designs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .designs button{display:grid;grid-template-columns:1fr;padding:5px 5px 9px;gap:7px;font-size:13px}
-.designs button:before{content:"";height:56px;background:url(sunset.webp) center 79%/cover}
+.designs button:before{content:"";height:56px;background:url(sunset-ride.jpg) center 79%/cover}
 .designs .classic:before{background-image:url(dawn.webp)}
 #panel .designs [aria-pressed=true],#panel .themes [aria-pressed=true]{box-shadow:0 0 0 2px var(--red)}
 #panel{grid-template-columns:minmax(0,1fr)}
