@@ -1,5 +1,5 @@
-const cacheName='shiori-ranobe-reader-v10'
-const files=['./','./index.html','./app.js','./books.js','./style.css','./fflate.js','./dawn.webp',
+const cacheName='shiori-ranobe-reader-v12'
+const files=['./morning.gif','./evening.gif','./journal.css','./','./index.html','./app.js','./books.js','./style.css','./fflate.js','./dawn.webp',
  './amber-sea.jpg','./stage.css','./icon180.png','./icon192.png','./icon512.png','./manifest.webmanifest',
  './lora-cyrillic.woff2','./lora-latin.woff2','./manrope-cyrillic.woff2','./manrope-latin.woff2']
 self.addEventListener('install',e=>e.waitUntil((async()=>{

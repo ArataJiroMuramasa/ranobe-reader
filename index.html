@@ -29,7 +29,7 @@
 <title>Сиори · Библиотека</title>
 <script src="./fflate.js" defer></script>
 <script src="./app.js" type="module"></script>
-</head>
+<link rel="stylesheet" href="./journal.css"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></symbol>
@@ -58,7 +58,7 @@
 <button id="mine" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 4v16m5-16v16M14 5l6 14"/></svg>Библиотека</button>
 <button id="allTitles" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Ранобэ лист</button>
 <button id="tier" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 20V9h6v11M9 20V4h6v16M15 20v-7h6v7M2 20h20"/></svg>Тир-лист</button>
-</nav>
+<button id="myProfile"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg>Мой профиль</button></nav>
 <div class="railTag">Произведения <b></b></div>
 <div id="sideTitles"></div>
 <svg class="shore" viewBox="0 0 288 148" aria-hidden="true" focusable="false">
@@ -90,7 +90,7 @@
 </section>
 <section id="listPage" hidden></section>
 <section id="tiers" hidden></section>
-<div id="personal">
+<section id="diary" hidden></section><div id="personal"><div id="resume" hidden></div>
 <section class="tools">
 <nav id="tabs"><button data-filter="all" class="selected">Все книги <small>0</small></button><button data-filter="reading">Читаю</button><button data-filter="done">Прочитано</button></nav>
 <div class="find"><label><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Поиск по названию или автору" placeholder="Поиск по библиотеке"></label>
@@ -116,8 +116,8 @@
 <footer><svg><use href="#lock"/></svg><span id="privacy">Ваш прогресс и оценки сохраняются на этом устройстве</span></footer>
 </main></div>
 <div id="reader" hidden>
-<header><div class="wrap bar"><button id="home" aria-label="В библиотеку"><svg><use href="#back"/></svg><span>Библиотека</span></button><strong id="bookTitle"></strong><button id="contents" aria-label="Оглавление"><svg><use href="#toc"/></svg><span>Оглавление</span></button><button class="settings" aria-label="Оформление текста">Аа</button></div><div class="track"><i id="bar"></i></div></header>
-<article id="page"></article>
+<header><div class="wrap bar"><button id="home" aria-label="В библиотеку"><svg><use href="#back"/></svg><span>Библиотека</span></button><strong id="bookTitle"></strong><button id="bookmark" aria-label="Закладки и цитаты"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg><span>Закладки</span></button><button id="contents" aria-label="Оглавление"><svg><use href="#toc"/></svg><span>Оглавление</span></button><button class="settings" aria-label="Оформление текста">Аа</button></div><div class="track"><i id="bar"></i></div></header>
+<button id="quoteSave" class="primary" hidden>＋ Сохранить цитату</button><article id="page"></article>
 <div id="flip"><button id="prev">← Назад</button><span id="percent"></span><button id="next">Далее →</button></div>
 </div>
 <dialog id="modal">
