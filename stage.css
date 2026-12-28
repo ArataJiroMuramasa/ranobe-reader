@@ -199,3 +199,10 @@
  #library .tools nav{gap:4px}
 }
 @media(min-width:901px) and (max-width:1020px){#library .bar button span{display:none}}
+@media(min-width:2086px){
+ #library main.wrap{max-width:none}
+ [data-design=main] .hero{min-height:22vw;background-position:center 76%}
+ [data-design=main] .hero h1{font-size:3.9vw}
+ [data-design=main] #shelf:not(:empty),.covers{grid-template-columns:repeat(9,minmax(0,1fr));column-gap:1.25vw}
+ [data-design=main] .bar{padding-right:var(--pad)}
+}
