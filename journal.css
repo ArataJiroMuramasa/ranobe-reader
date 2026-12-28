@@ -150,3 +150,18 @@
  [data-design=main]:not([data-scene=day]) #library .hero:after{background:linear-gradient(transparent 83%,var(--bg)),linear-gradient(90deg,var(--bg) 5%,transparent 65%)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#page img{cursor:zoom-in;height:auto;object-fit:contain}
+.plateGroup{display:flow-root}
+.plateGroup img{margin:0 auto 1.4em}
+#modal:has(.artGrid),#modal:has(.artView){width:min(94vw,960px);max-height:94dvh}
+#modal:has(.artView) .dialogHead,#modal:has(.artGrid) .dialogHead{z-index:2}
+.artGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,42%),1fr));gap:14px}
+.artGrid button{display:grid;height:auto;gap:5px;padding:6px;border:1px solid var(--line);color:var(--red)}
+.artGrid img{display:block;width:100%;height:clamp(155px,23vh,240px);object-fit:contain}
+.artNav{display:flex;align-items:center;justify-content:space-between;border-block:1px solid var(--line);color:var(--red)}
+.artView{display:grid;overflow:auto;max-height:calc(92dvh - 175px)}
+.artView img{display:block;margin:auto;max-height:calc(92dvh - 175px);max-width:100%;object-fit:contain;cursor:zoom-in}
+.artView img.fullPlate{max-height:none;max-width:none;cursor:zoom-out}
+@media(max-width:850px){#reader .bar button span{display:none}}
+@media(max-width:440px){#reader .bar button{padding-inline:9px;min-width:40px}#reader .bar{gap:0}#bookTitle{min-width:0}.artGrid{gap:9px}}
