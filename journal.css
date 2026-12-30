@@ -262,3 +262,92 @@ html.readerGutter{scrollbar-gutter:stable}
  #library .collectionNav button{font-size:14px;gap:6px}
  #files .fileHint{font-size:13px}
 }
+
+/* Only the paper edition has its own light stock. The other editions
+   share the reader's theme, including the dialogs outside #library. */
+:root:is([data-theme=tea],[data-theme=forest],[data-theme=paper]){color-scheme:light}
+:root[data-design=main]:not([data-theme=paper]) :is(body:has(#library:not([hidden])),#library){
+  --bg:inherit;--paper:inherit;--ink:inherit;--line:inherit;--sub:inherit;
+  --green:inherit;--red:inherit;--tint:inherit;color-scheme:inherit;
+}
+/* A palette tints the menu without replacing the chosen reading theme. */
+:root[data-design=main][data-look=cherry][data-theme=tea]{--accent:#97304b;--ground:#f6e2ce;--tone:#f3cdbd}
+:root[data-design=main][data-look=mist][data-theme=tea]{--accent:#684279;--ground:#efe1d3;--tone:#e3cdd3}
+:root[data-design=main][data-look=cherry][data-theme=forest]{--accent:#98344f;--ground:#edf1e6;--tone:#f4dbdb}
+:root[data-design=main][data-look=mist][data-theme=forest]{--accent:#534988;--ground:#e3eeed;--tone:#d9dfef}
+:root[data-design=main][data-look=cherry][data-theme=night]{--accent:#ffb1c4;--ground:#201f33;--tone:#493345}
+:root[data-design=main][data-look=mist][data-theme=night]{--accent:#c7bbff;--ground:#1c203b;--tone:#353957}
+:root[data-design=main][data-look=cherry][data-theme=ink]{--accent:#ffa4b8;--ground:#100a0c;--tone:#39242c}
+:root[data-design=main][data-look=mist][data-theme=ink]{--accent:#c4bbff;--ground:#0c0b12;--tone:#302b40}
+:root[data-design=main]:not([data-theme=paper]):is([data-look=mist],[data-look=cherry]) :is(body:has(#library:not([hidden])),#library){
+  --bg:var(--ground);--red:var(--accent);--tint:var(--tone)
+}
+
+/* Use the same colors across the drawer, shelf and reading journal. */
+[data-design=main][data-theme] #library header{background:var(--paper);box-shadow:0 1px var(--line)}
+[data-design=main][data-theme] #library :is(.bar,.brand,.seriesCard strong,.open b){color:var(--ink)}
+[data-design=main][data-theme] #library .bar button svg,
+[data-design=main][data-theme] #library #rail #views button svg,
+[data-design=main][data-theme] #library #rail .railTag{color:var(--red)}
+[data-design=main][data-theme] #library #rail{
+  background:linear-gradient(165deg,var(--paper) 24%,var(--bg) 85%,var(--tint) 154%);
+  color:var(--ink);scrollbar-color:var(--line) transparent
+}
+[data-design=main][data-theme] #library #rail #sideTitles button em{color:var(--sub)}
+[data-design=main][data-theme] #library #rail button:is(:hover,[aria-pressed=true]){
+  background:var(--tint)!important;color:var(--red)
+}
+[data-design=main][data-theme] #library #views [aria-pressed=true]:after{
+  background:var(--red);box-shadow:0 0 0 3px var(--tint),0 0 0 4px var(--line)
+}
+[data-design=main][data-theme] #library :is(.brand i,.actions #add),
+[data-design=main][data-theme] #library #empty:before,
+#personal .chooseSource button.primary{color:var(--paper);background:var(--red)}
+[data-design=main][data-theme] #library .track i{background:var(--red)}
+[data-design=main][data-theme] #reader .bar button svg{color:var(--red)}
+[data-design=main][data-theme] input::placeholder{color:var(--sub);opacity:1}
+[data-design=main][data-theme] #library :is(.cover,.poster):not(.artPanel .poster){
+  box-shadow:1px 2px var(--line),2px 4px var(--paper),0 9px 18px #1b11151f
+}
+[data-design=main][data-theme] #library .grade{background:var(--paper);border-color:var(--line)}
+[data-design=main][data-theme] #library .grade:nth-child(even){background:var(--bg)}
+[data-design=main][data-theme] #library :is(.vols,.board){border-top-color:var(--red)}
+[data-design=main][data-theme] body:has(#library:not([hidden])) dialog{border-top-color:var(--red)}
+
+/* Fade the scene into the page without recoloring or resizing its frames. */
+[data-design=main][data-theme] #library .hero{color:var(--ink)}
+[data-design=main][data-theme] #library :is(#edition,#edition i,#catalogInfo,.hero .actions span){color:var(--red)}
+[data-design=main][data-theme] #library #catalogInfo i{background:var(--red)}
+[data-design=main][data-theme] #library #edition:after{background:linear-gradient(90deg,var(--red),transparent)}
+[data-design=main][data-scene=day] #library .hero{
+  background:linear-gradient(156deg,var(--paper),var(--bg) 38%,var(--tint) 85%)
+}
+[data-design=main][data-scene=day] #library .hero:after{
+  background:linear-gradient(transparent 79%,var(--bg)),linear-gradient(90deg,var(--bg) 1%,transparent 48%)
+}
+[data-design=main][data-scene=day] #library .glints{color:var(--red);opacity:.32}
+[data-design=main]:is([data-theme=night],[data-theme=ink]) #library .hero{
+  --haze:#633437;--sky:#230f19;
+  --veil:linear-gradient(96deg,var(--bg) 12%,transparent 65%);
+  text-shadow:0 1px 5px var(--bg)
+}
+[data-design=main][data-scene=morning]:is([data-theme=night],[data-theme=ink]) #library .hero{
+  --haze:#82412a;--sky:#4e261e
+}
+[data-design=main]:is([data-theme=night],[data-theme=ink]) #library .hero:before{opacity:.17;filter:none}
+[data-design=main]:is([data-theme=night],[data-theme=ink]) #library .hero:after{
+  background:linear-gradient(transparent min(72%,174px),var(--bg) min(100%,230px)),var(--veil)
+}
+[data-design=main][data-scene=day]:is([data-theme=night],[data-theme=ink]) #library .hero:after{
+  background:linear-gradient(transparent 72%,var(--bg)),var(--veil)
+}
+[data-design=main]:is([data-theme=night],[data-theme=ink]) #scrim{background:#05081499}
+[data-design=main]:is([data-theme=night],[data-theme=ink]) body:has(#library:not([hidden])) dialog::backdrop{background:#05081499}
+@media(max-width:695px){
+  [data-design=main]:is([data-theme=night],[data-theme=ink]) #library .hero{
+    --veil:linear-gradient(90deg,var(--bg) 29%,transparent 66%)
+  }
+  [data-design=main]:is([data-theme=night],[data-theme=ink]):not([data-scene=day]) #library .hero:after{
+    background:linear-gradient(transparent 72%,var(--bg) min(100%,42.45vw)),var(--veil)
+  }
+}
