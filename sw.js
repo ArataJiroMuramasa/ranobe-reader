@@ -1,4 +1,4 @@
-const cacheName='shiori-ranobe-reader-v14'
+const cacheName='shiori-ranobe-reader-v15'
 const files=['./morning.gif','./evening.gif','./journal.css','./','./index.html','./app.js','./books.js','./style.css','./fflate.js','./dawn.webp',
  './amber-sea.jpg','./stage.css','./icon180.png','./icon192.png','./icon512.png','./manifest.webmanifest',
  './lora-cyrillic.woff2','./lora-latin.woff2','./manrope-cyrillic.woff2','./manrope-latin.woff2']

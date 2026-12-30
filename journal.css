@@ -209,3 +209,56 @@ html.readerGutter{scrollbar-gutter:stable}
  [data-design=main]:not([data-scene=day]) #library .hero .seaPhoto{width:min(100%,var(--still));mask-image:linear-gradient(90deg,transparent 18%,#0002 33%,black 58%);-webkit-mask-image:linear-gradient(90deg,transparent 18%,#0002 33%,black 58%)}
  [data-design=main]:not([data-scene=day]) #library .hero:after{background:linear-gradient(transparent 72%,var(--bg) min(100%,42.45vw)),linear-gradient(90deg,var(--bg) 4%,transparent 58%)}
 }
+
+/* Personal selections stay separate from local downloads. */
+#library .collectionNav{display:flex;justify-content:flex-start;gap:clamp(16px,3vw,36px);border-bottom:1px solid var(--line);margin-bottom:20px}
+#library .collectionNav button{display:inline-flex;align-items:center;gap:9px;min-height:50px}
+.collectionNav small,.nowHeading small{font:600 13px Manrope,system-ui;letter-spacing:0;line-height:1.8;min-width:24px;padding-inline:5px;text-align:center;background:var(--tint);color:var(--red);border-radius:4px}
+#personal #empty{max-width:800px;margin:32px auto;padding:clamp(26px,4vw,58px) 14px;background:linear-gradient(145deg,var(--paper),var(--bg));border:1px solid var(--line)}
+#personal #empty:before{display:none}
+#personal #empty h2{font-size:clamp(21px,2.2vw,32px);margin:0 0 10px}
+#personal #empty .books{margin:0 auto 12px}
+#personal #empty p{max-width:490px;line-height:1.7;margin-inline:auto}
+#personal .chooseSource,.nowHeading,.nowHeading h2,.nowActions,.nowRow{display:flex;gap:12px;align-items:center}
+#personal .chooseSource{flex-wrap:wrap;justify-content:center;margin-top:20px}
+#personal .chooseSource button{padding:10px 17px;font-size:14px;min-height:44px}
+#personal .chooseSource .primary{color:white;background:var(--red);border-radius:7px}
+#personal #resume{max-width:1100px;margin:24px auto 48px}
+.nowHeading{justify-content:space-between;margin-bottom:18px}
+.nowHeading h2{font-size:clamp(20px,2vw,29px);letter-spacing:-.03em}
+.nowHeading .thinBtn{font-size:13px;padding:8px 13px;min-height:42px}
+.nowRow{border-left:4px solid var(--red);background:linear-gradient(105deg,var(--tint),var(--paper) 70%);margin:13px 0;border-radius:2px}
+#personal .nowRow .resumeOpen{flex:1;min-width:0;border:0;background:transparent}
+.nowRow .resumeWords h2{white-space:normal;overflow-wrap:anywhere;font-size:clamp(18px,1.7vw,25px);line-height:1.25}
+.nowRow .plainPoster{flex:none;display:grid;place-items:center;width:66px;height:94px;background:var(--red);font:600 32px var(--display);color:var(--paper)}
+.nowRow .resumePoster{flex:none}
+.nowActions{padding-right:22px;flex-direction:column;gap:5px}
+#library .nowActions select{width:155px}
+#library .volumesLink,#library .clearReading{font-size:13px;color:var(--sub);min-height:38px}
+#library .clearReading{display:flex;margin:12px auto 0}
+#files .tools{padding:0 0 12px;border:none;align-items:center}
+#files .find{padding:0}
+#files .fileHint{color:var(--sub);font-size:14px;line-height:1.65}
+#files .card select{width:100%;margin-top:9px;min-height:42px;padding:7px 9px;font-size:13px}
+#files .card .more{bottom:83px}
+#files .card select.reading,#library select.reading,#panel select.reading{color:var(--red);border-color:var(--red)}
+@media(max-width:900px){
+ #files .tools{flex-direction:column;align-items:stretch;gap:12px}
+ #files .find label:first-child,#files .find input{min-width:0;flex:1}
+}
+@media(max-width:695px){
+ #personal #resume{margin:14px auto 30px}
+ .nowRow{display:block}
+ .nowRow .plainPoster{width:44px;height:66px;font-size:22px}
+ .nowActions{border-top:1px solid var(--line);flex-direction:row;padding:9px 12px;justify-content:space-between}
+ #library .nowActions select,#files .card select{font-size:16px}
+ #files .card select{padding-inline:6px;font-size:14px}
+ .nowHeading{gap:4px;flex-wrap:wrap}
+ .nowHeading h2{font-size:19px;gap:7px}
+ .nowHeading .thinBtn{border:0;padding-inline:2px;font-size:12px}
+ #personal .chooseSource{gap:7px}
+ #personal .chooseSource button{font-size:13px;padding-inline:12px}
+ #library .collectionNav{gap:22px;margin-bottom:14px}
+ #library .collectionNav button{font-size:14px;gap:6px}
+ #files .fileHint{font-size:13px}
+}
