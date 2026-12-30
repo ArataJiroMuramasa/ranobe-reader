@@ -165,3 +165,47 @@
 .artView img.fullPlate{max-height:none;max-width:none;cursor:zoom-out}
 @media(max-width:850px){#reader .bar button span{display:none}}
 @media(max-width:440px){#reader .bar button{padding-inline:9px;min-width:40px}#reader .bar{gap:0}#bookTitle{min-width:0}.artGrid{gap:9px}}
+
+html.readerLock{overflow:hidden;overscroll-behavior:none}
+html:has(#reader:not([hidden])){overflow-anchor:none}
+html.readerGutter{scrollbar-gutter:stable}
+#modal{overscroll-behavior:contain}
+#toast{pointer-events:none}
+
+/* Size animated scenes to the actual GIFs, with space for the title on the left. */
+[data-design=main][data-scene=morning]{--still:540px;--haze:#ffc578;--sky:#a24924;--silk:#eb7b32}
+[data-design=main][data-scene=evening]{--still:560px;--haze:#eaa593;--sky:#330f16;--silk:#ba5242}
+[data-design=main]:not([data-scene=day]) #library .hero{
+ min-height:clamp(226px,23vw,252px);gap:14px;padding-block:18px 26px;
+ background:linear-gradient(108deg,var(--bg) 17%,var(--tint) 42%,var(--haze) 74%,var(--sky));
+}
+[data-design=main]:not([data-scene=day]) #library .hero .seaPhoto{
+ width:min(74%,var(--still));height:auto;right:0;top:0;transform:none;object-fit:contain;object-position:right top;
+ mask-image:linear-gradient(90deg,transparent,#0005 15%,#000 45%);-webkit-mask-image:linear-gradient(90deg,transparent,#0005 15%,#000 45%)
+}
+[data-design=main]:not([data-scene=day]) #library .hero:after{
+ background:linear-gradient(180deg,transparent 0,transparent min(72%,174px),var(--bg) min(100%,230px)),linear-gradient(100deg,var(--bg) 0,transparent 55%)
+}
+[data-design=main]:not([data-scene=day]) #library .hero h1{font-size:clamp(36px,4.35vw,72px)}
+[data-design=main]:not([data-scene=day]) #library .hero .glints{display:block;left:38%;bottom:14%;color:var(--silk);width:min(24%,310px);opacity:.64}
+[data-design=main]:not([data-scene=day]) #library .hero .actions{flex-direction:row;align-items:center;gap:12px}
+@media(min-width:1300px){
+ [data-design=main]:not([data-scene=day]) #library .hero:before{
+  content:"";pointer-events:none;inset:0 28% 0 22%;opacity:.72;z-index:-3;
+  background:radial-gradient(circle at 56% 59%,#fff9e2 0 61px,transparent 62px),repeating-radial-gradient(circle at 56% 59%,transparent 0 89px,#fff9ee9c 90px,transparent 91px 113px)
+ }
+}
+@media(min-width:1740px){
+ [data-design=main]:not([data-scene=day]) #library .hero .seaPhoto{right:clamp(10px,calc(24vw - 411px),335px);mask-image:linear-gradient(90deg,transparent,black 38%,black 80%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 38%,black 80%,transparent)}
+ [data-design=main]:not([data-scene=day]) #library .hero{background:linear-gradient(98deg,var(--bg) 8%,var(--tint) 29%,var(--haze) 60%,var(--sky) 88%)}
+}
+@media(max-width:1024px){
+ [data-design=main]:not([data-scene=day]) #library .hero .glints{display:none}
+ [data-design=main]:not([data-scene=day]) #library .hero .actions span{display:none}
+}
+@media(max-width:695px){
+ [data-design=main]:not([data-scene=day]) #library .hero{min-height:clamp(142px,43vw,230px);padding-block:13px 20px;gap:10px}
+ [data-design=main]:not([data-scene=day]) #library .hero h1{font-size:clamp(22px,6.6vw,39px)}
+ [data-design=main]:not([data-scene=day]) #library .hero .seaPhoto{width:min(100%,var(--still));mask-image:linear-gradient(90deg,transparent 18%,#0002 33%,black 58%);-webkit-mask-image:linear-gradient(90deg,transparent 18%,#0002 33%,black 58%)}
+ [data-design=main]:not([data-scene=day]) #library .hero:after{background:linear-gradient(transparent 72%,var(--bg) min(100%,42.45vw)),linear-gradient(90deg,var(--bg) 4%,transparent 58%)}
+}
